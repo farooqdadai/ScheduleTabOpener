@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Scheduled Tab Opener",
+  "description": "Create schedules that open, reuse, or reload URLs at specific times.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Scheduled Tab Opener",
+    "default_popup": "popup.html"
+  }
+}

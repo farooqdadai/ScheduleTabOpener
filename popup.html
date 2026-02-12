@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scheduled Tab Opener</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>Scheduled Tab Opener</h1>
+        <p>Modern scheduler for repeated intervals and selected day runs.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="form-title">New Schedule</h2>
+        </div>
+
+        <form id="schedule-form" novalidate>
+          <label class="field">
+            <span>Name</span>
+            <input id="name" name="name" type="text" maxlength="80" placeholder="Ops dashboard refresh">
+          </label>
+
+          <label class="field">
+            <span>URL</span>
+            <input id="url" name="url" type="url" required placeholder="https://example.com/dashboard">
+          </label>
+
+          <label class="field">
+            <span>Mode</span>
+            <select id="mode" name="mode">
+              <option value="interval">Every X minutes</option>
+              <option value="daily_days_time">Selected days at time</option>
+            </select>
+          </label>
+
+          <section id="interval-fields" class="mode-section">
+            <h3>Every X Minutes</h3>
+            <div class="mode-grid">
+              <label class="field compact">
+                <span>Interval Minutes</span>
+                <input id="interval-minutes" name="intervalMinutes" type="number" min="1" step="1" inputmode="numeric" value="10">
+              </label>
+
+              <label class="field compact">
+                <span>Start Date (optional)</span>
+                <input id="interval-start-date" name="intervalStartDate" type="date">
+              </label>
+
+              <label class="field compact">
+                <span>Start Time (optional)</span>
+                <input id="interval-start-time" name="intervalStartTime" type="time">
+              </label>
+            </div>
+
+            <label class="toggle">
+              <input id="use-window" name="useTimeWindow" type="checkbox">
+              <span>Only within time window</span>
+            </label>
+
+            <div id="window-fields" class="mode-grid">
+              <label class="field compact">
+                <span>Window Start</span>
+                <input id="window-start-time" name="windowStartTime" type="time">
+              </label>
+              <label class="field compact">
+                <span>Window End</span>
+                <input id="window-end-time" name="windowEndTime" type="time">
+              </label>
+            </div>
+          </section>
+
+          <section id="daily-fields" class="mode-section">
+            <h3>On Selected Days At Time</h3>
+            <label class="field">
+              <span>Days of Week</span>
+              <div id="day-picker" class="day-picker"></div>
+            </label>
+
+            <div class="mode-grid">
+              <label class="field compact">
+                <span>Time</span>
+                <input id="daily-time" name="dailyTime" type="time">
+              </label>
+              <label class="field compact">
+                <span>Start Date (optional)</span>
+                <input id="daily-start-date" name="dailyStartDate" type="date">
+              </label>
+            </div>
+          </section>
+
+          <label class="field">
+            <span>Action</span>
+            <select id="action" name="action">
+              <option value="open_new">Open new tab</option>
+              <option value="reuse_reload">Reuse/reload existing tab</option>
+            </select>
+          </label>
+
+          <label class="toggle">
+            <input id="enabled" name="enabled" type="checkbox" checked>
+            <span>Enabled</span>
+          </label>
+          <p class="trigger-note">Triggered tabs are always brought to front.</p>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <div class="button-row">
+            <button id="submit-button" type="submit">Add schedule</button>
+            <button id="cancel-button" class="secondary" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Schedules</h2>
+          <span id="count-pill" class="count-pill">0</span>
+        </div>
+        <p id="empty-state" class="empty-state">No schedules yet.</p>
+        <ul id="schedule-list" class="schedule-list"></ul>
+      </section>
+    </main>
+
+    <template id="schedule-template">
+      <li class="schedule-item">
+        <div class="item-top">
+          <h3 class="item-name"></h3>
+          <label class="toggle small">
+            <input class="item-enabled" type="checkbox">
+            <span>Enabled</span>
+          </label>
+        </div>
+        <p class="item-url"></p>
+        <p class="item-recurrence"></p>
+        <p class="item-start"></p>
+        <p class="item-next"></p>
+        <div class="item-actions">
+          <button class="secondary item-edit" type="button">Edit</button>
+          <button class="danger item-delete" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
