@@ -1,6 +1,6 @@
 # Scheduled Tab Opener (Chrome Extension, MV3)
 
-Scheduled Tab Opener is a Manifest V3 extension that opens a URL automatically on schedule.
+Scheduled Tab Opener is a Manifest V3 extension that opens a URL automatically on schedule..
 
 It supports:
 
